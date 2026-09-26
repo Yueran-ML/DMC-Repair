@@ -1,0 +1,3488 @@
+{
+ "protocol": "FACTORIAL_MODALITY_INDEX_V1",
+ "source": "AVQA_R1/omni_rl_format_{train,valid}.json",
+ "source_dataset": "AVQA items of OmniInstruct_v1 (source field AVQA; real-life events, a different source from MUSIC-AVQA)",
+ "note": "Family index of the second dataset. Index file only; no original data is modified. All yes/no labels come from the dataset's own correct/distractor annotations; no judge model is used.",
+ "selection_rules": [
+  "only question templates that explicitly ask for the main sound source, so the designated modality is Audio",
+  "correct option = yes branch; distractor options = no branch (annotated by the dataset as not the main sound source)",
+  "family question = 'is {label} the main sound source of the video?'",
+  "guard: an item whose correct option duplicates a distractor is discarded",
+  "guard: a negative whose label and the family label are word-level substrings of each other is discarded",
+  "2 pairs per family; rows are sorted by (audio, image) and paired deterministically; media are deduplicated",
+  "at least 2 yes and 2 no samples"
+ ],
+ "split_rule": "families are sorted by question_sha256; index % 3 == 0 -> DEV_FACT, otherwise CONF_FACT (sealed)",
+ "families": [
+  {
+   "question_sha256": "00734EE648DC0F254C33D54B2A56564403150A6FF9877FD55A671C5FAE0D9B86",
+   "question": "is thunder the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "thunder",
+   "n_yes": 29,
+   "n_no": 66,
+   "pairs": [
+    {
+     "pair_id": "00734EE648DC#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1063.wav",
+      "image": "AVQA_R1/train/images/sample_1063.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1750.wav",
+      "image": "AVQA_R1/train/images/sample_1750.jpg"
+     }
+    },
+    {
+     "pair_id": "00734EE648DC#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1090.wav",
+      "image": "AVQA_R1/train/images/sample_1090.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1821.wav",
+      "image": "AVQA_R1/train/images/sample_1821.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "0708F256FAEA438229480902A2954CD4DC9A941A85BFB15F51ACECDDD16EBFFC",
+   "question": "is fireworks and firecrackers the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "fireworks and firecrackers",
+   "n_yes": 15,
+   "n_no": 42,
+   "pairs": [
+    {
+     "pair_id": "0708F256FAEA#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3445.wav",
+      "image": "AVQA_R1/train/images/sample_3445.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1138.wav",
+      "image": "AVQA_R1/train/images/sample_1138.jpg"
+     }
+    },
+    {
+     "pair_id": "0708F256FAEA#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3517.wav",
+      "image": "AVQA_R1/train/images/sample_3517.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1184.wav",
+      "image": "AVQA_R1/train/images/sample_1184.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "08F3B508987676CAA599E151239C33663BAAE88F9EC42F892036A8F159A3CFBC",
+   "question": "is crickets chirp the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "crickets chirp",
+   "n_yes": 2,
+   "n_no": 3,
+   "pairs": [
+    {
+     "pair_id": "08F3B5089876#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_656.wav",
+      "image": "AVQA_R1/train/images/sample_656.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_589.wav",
+      "image": "AVQA_R1/train/images/sample_589.jpg"
+     }
+    },
+    {
+     "pair_id": "08F3B5089876#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_157.wav",
+      "image": "AVQA_R1/valid/images/sample_157.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_877.wav",
+      "image": "AVQA_R1/train/images/sample_877.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "09C0610432577D47909B53C8B2668501BBBBC83D42F12BD6D69931304B69124A",
+   "question": "is lawn mower the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "lawn mower",
+   "n_yes": 17,
+   "n_no": 36,
+   "pairs": [
+    {
+     "pair_id": "09C061043257#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1089.wav",
+      "image": "AVQA_R1/train/images/sample_1089.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1040.wav",
+      "image": "AVQA_R1/train/images/sample_1040.jpg"
+     }
+    },
+    {
+     "pair_id": "09C061043257#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1400.wav",
+      "image": "AVQA_R1/train/images/sample_1400.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1044.wav",
+      "image": "AVQA_R1/train/images/sample_1044.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "0C74B005D33C6FA859E7C18B5156336CAA30E34CB746B7124151B0C893266882",
+   "question": "is honk the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "honk",
+   "n_yes": 34,
+   "n_no": 181,
+   "pairs": [
+    {
+     "pair_id": "0C74B005D33C#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1093.wav",
+      "image": "AVQA_R1/train/images/sample_1093.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1030.wav",
+      "image": "AVQA_R1/train/images/sample_1030.jpg"
+     }
+    },
+    {
+     "pair_id": "0C74B005D33C#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1236.wav",
+      "image": "AVQA_R1/train/images/sample_1236.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1142.wav",
+      "image": "AVQA_R1/train/images/sample_1142.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "0C7BC0EF666BE0A37CAE8B6C52344BD7F489BACDADA9B50C29C4A62077B6236A",
+   "question": "is the lion roared the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "the lion roared",
+   "n_yes": 2,
+   "n_no": 6,
+   "pairs": [
+    {
+     "pair_id": "0C7BC0EF666B#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_71.wav",
+      "image": "AVQA_R1/train/images/sample_71.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_126.wav",
+      "image": "AVQA_R1/train/images/sample_126.jpg"
+     }
+    },
+    {
+     "pair_id": "0C7BC0EF666B#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_1366.wav",
+      "image": "AVQA_R1/valid/images/sample_1366.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2934.wav",
+      "image": "AVQA_R1/train/images/sample_2934.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "0F343BEAB2C6FD8233BD433E18B1221993770434434A82DBFAE9986A46AA843D",
+   "question": "is speech the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "speech",
+   "n_yes": 11,
+   "n_no": 7,
+   "pairs": [
+    {
+     "pair_id": "0F343BEAB2C6#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1364.wav",
+      "image": "AVQA_R1/train/images/sample_1364.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2128.wav",
+      "image": "AVQA_R1/train/images/sample_2128.jpg"
+     }
+    },
+    {
+     "pair_id": "0F343BEAB2C6#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1376.wav",
+      "image": "AVQA_R1/train/images/sample_1376.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2733.wav",
+      "image": "AVQA_R1/train/images/sample_2733.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "0F7F7EE3A2DB09C8520757BB36188F43743871285AF1EB758D89F6A62456CE86",
+   "question": "is machine the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "machine",
+   "n_yes": 14,
+   "n_no": 30,
+   "pairs": [
+    {
+     "pair_id": "0F7F7EE3A2DB#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_176.wav",
+      "image": "AVQA_R1/train/images/sample_176.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1062.wav",
+      "image": "AVQA_R1/train/images/sample_1062.jpg"
+     }
+    },
+    {
+     "pair_id": "0F7F7EE3A2DB#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_206.wav",
+      "image": "AVQA_R1/train/images/sample_206.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1295.wav",
+      "image": "AVQA_R1/train/images/sample_1295.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "1331DD2B394C1397104D71E2EE97918BAB210E22DF28AB2ED2A93DAC19B79C56",
+   "question": "is smoke alarm the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "smoke alarm",
+   "n_yes": 18,
+   "n_no": 58,
+   "pairs": [
+    {
+     "pair_id": "1331DD2B394C#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1097.wav",
+      "image": "AVQA_R1/train/images/sample_1097.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1530.wav",
+      "image": "AVQA_R1/train/images/sample_1530.jpg"
+     }
+    },
+    {
+     "pair_id": "1331DD2B394C#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1638.wav",
+      "image": "AVQA_R1/train/images/sample_1638.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2073.wav",
+      "image": "AVQA_R1/train/images/sample_2073.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "144858541BB81EDE2704D856E3FB147FDB30E216797FC5A98BC407ED616E33A0",
+   "question": "is aircraft the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "aircraft",
+   "n_yes": 39,
+   "n_no": 209,
+   "pairs": [
+    {
+     "pair_id": "144858541BB8#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1067.wav",
+      "image": "AVQA_R1/train/images/sample_1067.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1013.wav",
+      "image": "AVQA_R1/train/images/sample_1013.jpg"
+     }
+    },
+    {
+     "pair_id": "144858541BB8#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1182.wav",
+      "image": "AVQA_R1/train/images/sample_1182.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1014.wav",
+      "image": "AVQA_R1/train/images/sample_1014.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "161CF3FAD00C7B71B82C8249985BCDDE3A044B6D36D8DBF06B9FBB418DB97E95",
+   "question": "is racing the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "racing",
+   "n_yes": 42,
+   "n_no": 23,
+   "pairs": [
+    {
+     "pair_id": "161CF3FAD00C#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1297.wav",
+      "image": "AVQA_R1/train/images/sample_1297.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1156.wav",
+      "image": "AVQA_R1/train/images/sample_1156.jpg"
+     }
+    },
+    {
+     "pair_id": "161CF3FAD00C#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1375.wav",
+      "image": "AVQA_R1/train/images/sample_1375.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1245.wav",
+      "image": "AVQA_R1/train/images/sample_1245.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "1884333ACD9F71DF987097132EB8CBDDFCB59EB061A88B00DF9B1F47AFD77A65",
+   "question": "is small bell the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "small bell",
+   "n_yes": 4,
+   "n_no": 24,
+   "pairs": [
+    {
+     "pair_id": "1884333ACD9F#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1146.wav",
+      "image": "AVQA_R1/train/images/sample_1146.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1148.wav",
+      "image": "AVQA_R1/train/images/sample_1148.jpg"
+     }
+    },
+    {
+     "pair_id": "1884333ACD9F#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1870.wav",
+      "image": "AVQA_R1/train/images/sample_1870.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1305.wav",
+      "image": "AVQA_R1/train/images/sample_1305.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "18F18E7F99E25369D2704038EA6A25721667814B8F4AFDD3CAB15C395B0823C7",
+   "question": "is motorcycle horn the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "motorcycle horn",
+   "n_yes": 4,
+   "n_no": 20,
+   "pairs": [
+    {
+     "pair_id": "18F18E7F99E2#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2017.wav",
+      "image": "AVQA_R1/train/images/sample_2017.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1151.wav",
+      "image": "AVQA_R1/train/images/sample_1151.jpg"
+     }
+    },
+    {
+     "pair_id": "18F18E7F99E2#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2170.wav",
+      "image": "AVQA_R1/train/images/sample_2170.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1250.wav",
+      "image": "AVQA_R1/train/images/sample_1250.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "19D3E3F910005165A92AE116F84047C5CFCE5B822897C0028888661CE15D0005",
+   "question": "is waterfall the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "waterfall",
+   "n_yes": 8,
+   "n_no": 35,
+   "pairs": [
+    {
+     "pair_id": "19D3E3F91000#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_129.wav",
+      "image": "AVQA_R1/train/images/sample_129.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_140.wav",
+      "image": "AVQA_R1/train/images/sample_140.jpg"
+     }
+    },
+    {
+     "pair_id": "19D3E3F91000#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1726.wav",
+      "image": "AVQA_R1/train/images/sample_1726.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_162.wav",
+      "image": "AVQA_R1/train/images/sample_162.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "1B889902397F52EEAC632BC06124EB9C528DF87E811FC92479384CD6C46DFC85",
+   "question": "is crow the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "crow",
+   "n_yes": 19,
+   "n_no": 12,
+   "pairs": [
+    {
+     "pair_id": "1B889902397F#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1054.wav",
+      "image": "AVQA_R1/train/images/sample_1054.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1235.wav",
+      "image": "AVQA_R1/train/images/sample_1235.jpg"
+     }
+    },
+    {
+     "pair_id": "1B889902397F#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1392.wav",
+      "image": "AVQA_R1/train/images/sample_1392.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_124.wav",
+      "image": "AVQA_R1/train/images/sample_124.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "1BE20A5D93A7894174E2F85AE35DD8F62464FA536614EBC6909049E80F227972",
+   "question": "is cricket the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "cricket",
+   "n_yes": 54,
+   "n_no": 51,
+   "pairs": [
+    {
+     "pair_id": "1BE20A5D93A7#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1020.wav",
+      "image": "AVQA_R1/train/images/sample_1020.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_14.wav",
+      "image": "AVQA_R1/train/images/sample_14.jpg"
+     }
+    },
+    {
+     "pair_id": "1BE20A5D93A7#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1166.wav",
+      "image": "AVQA_R1/train/images/sample_1166.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1753.wav",
+      "image": "AVQA_R1/train/images/sample_1753.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "28ED37AFC807CF0DE8CDE9220B490689ABC9C1357FC371BEE927AA567E1F1893",
+   "question": "is chicken the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "chicken",
+   "n_yes": 3,
+   "n_no": 52,
+   "pairs": [
+    {
+     "pair_id": "28ED37AFC807#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1559.wav",
+      "image": "AVQA_R1/train/images/sample_1559.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1144.wav",
+      "image": "AVQA_R1/train/images/sample_1144.jpg"
+     }
+    },
+    {
+     "pair_id": "28ED37AFC807#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2287.wav",
+      "image": "AVQA_R1/train/images/sample_2287.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1302.wav",
+      "image": "AVQA_R1/train/images/sample_1302.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "2CE31BF9AFF0A21CC3D145E520D404A951B6199B66442D567D5A40D5D604B052",
+   "question": "is frog the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "frog",
+   "n_yes": 98,
+   "n_no": 60,
+   "pairs": [
+    {
+     "pair_id": "2CE31BF9AFF0#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1153.wav",
+      "image": "AVQA_R1/train/images/sample_1153.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1310.wav",
+      "image": "AVQA_R1/train/images/sample_1310.jpg"
+     }
+    },
+    {
+     "pair_id": "2CE31BF9AFF0#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1154.wav",
+      "image": "AVQA_R1/train/images/sample_1154.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1476.wav",
+      "image": "AVQA_R1/train/images/sample_1476.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "2F16A60693E4D560348C305B285C1BBD378B5696FFBB30E8A1DD41A2141937B7",
+   "question": "is alarm the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "alarm",
+   "n_yes": 23,
+   "n_no": 10,
+   "pairs": [
+    {
+     "pair_id": "2F16A60693E4#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_139.wav",
+      "image": "AVQA_R1/train/images/sample_139.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1261.wav",
+      "image": "AVQA_R1/train/images/sample_1261.jpg"
+     }
+    },
+    {
+     "pair_id": "2F16A60693E4#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_20.wav",
+      "image": "AVQA_R1/train/images/sample_20.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1690.wav",
+      "image": "AVQA_R1/train/images/sample_1690.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "32523F4813A4B26532C978435AE9322CF63E85C1257C560B27D90B083FCEE1D5",
+   "question": "is automobile engine the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "automobile engine",
+   "n_yes": 5,
+   "n_no": 47,
+   "pairs": [
+    {
+     "pair_id": "32523F4813A4#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3407.wav",
+      "image": "AVQA_R1/train/images/sample_3407.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1047.wav",
+      "image": "AVQA_R1/train/images/sample_1047.jpg"
+     }
+    },
+    {
+     "pair_id": "32523F4813A4#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3552.wav",
+      "image": "AVQA_R1/train/images/sample_3552.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1075.wav",
+      "image": "AVQA_R1/train/images/sample_1075.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "343B694D339E7EB7091D64DC60D28CAF15CA1FDF09DDB4D0F0923FBC499FD632",
+   "question": "is sewing machine the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "sewing machine",
+   "n_yes": 5,
+   "n_no": 24,
+   "pairs": [
+    {
+     "pair_id": "343B694D339E#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2487.wav",
+      "image": "AVQA_R1/train/images/sample_2487.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1039.wav",
+      "image": "AVQA_R1/train/images/sample_1039.jpg"
+     }
+    },
+    {
+     "pair_id": "343B694D339E#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_108.wav",
+      "image": "AVQA_R1/valid/images/sample_108.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1540.wav",
+      "image": "AVQA_R1/train/images/sample_1540.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "3676ECF12B3607C5CBABAE29E1E00D2A668151FB7C526E30C6F3B721ACE8B9F3",
+   "question": "is cat the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "cat",
+   "n_yes": 6,
+   "n_no": 23,
+   "pairs": [
+    {
+     "pair_id": "3676ECF12B36#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_205.wav",
+      "image": "AVQA_R1/train/images/sample_205.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1073.wav",
+      "image": "AVQA_R1/train/images/sample_1073.jpg"
+     }
+    },
+    {
+     "pair_id": "3676ECF12B36#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2148.wav",
+      "image": "AVQA_R1/train/images/sample_2148.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1284.wav",
+      "image": "AVQA_R1/train/images/sample_1284.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "3D9DC15B328598CD35D71571812B6E7FA67F81FEE6663EF5E581BFA438CC033F",
+   "question": "is fireworks the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "fireworks",
+   "n_yes": 6,
+   "n_no": 16,
+   "pairs": [
+    {
+     "pair_id": "3D9DC15B3285#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_198.wav",
+      "image": "AVQA_R1/train/images/sample_198.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1025.wav",
+      "image": "AVQA_R1/train/images/sample_1025.jpg"
+     }
+    },
+    {
+     "pair_id": "3D9DC15B3285#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2283.wav",
+      "image": "AVQA_R1/train/images/sample_2283.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1800.wav",
+      "image": "AVQA_R1/train/images/sample_1800.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "3DA0E850E576C4A46723BDD78135313F4AB74EB45D17E70149F7B389DF294B9C",
+   "question": "is bird the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "bird",
+   "n_yes": 35,
+   "n_no": 30,
+   "pairs": [
+    {
+     "pair_id": "3DA0E850E576#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1345.wav",
+      "image": "AVQA_R1/train/images/sample_1345.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1256.wav",
+      "image": "AVQA_R1/train/images/sample_1256.jpg"
+     }
+    },
+    {
+     "pair_id": "3DA0E850E576#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_147.wav",
+      "image": "AVQA_R1/train/images/sample_147.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1615.wav",
+      "image": "AVQA_R1/train/images/sample_1615.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "403A31B08440283BC5FD9B348A71A4BBDE994C83FF650189B3BE2C3DD4757AAB",
+   "question": "is civil defense alarm the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "civil defense alarm",
+   "n_yes": 171,
+   "n_no": 172,
+   "pairs": [
+    {
+     "pair_id": "403A31B08440#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1017.wav",
+      "image": "AVQA_R1/train/images/sample_1017.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1002.wav",
+      "image": "AVQA_R1/train/images/sample_1002.jpg"
+     }
+    },
+    {
+     "pair_id": "403A31B08440#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1051.wav",
+      "image": "AVQA_R1/train/images/sample_1051.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1021.wav",
+      "image": "AVQA_R1/train/images/sample_1021.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "430D5F94C7308DBA161FC1912C67F499BA9812E2D698CB462A680CA588A63F3E",
+   "question": "is wolf the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "wolf",
+   "n_yes": 2,
+   "n_no": 4,
+   "pairs": [
+    {
+     "pair_id": "430D5F94C730#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1027.wav",
+      "image": "AVQA_R1/train/images/sample_1027.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_803.wav",
+      "image": "AVQA_R1/train/images/sample_803.jpg"
+     }
+    },
+    {
+     "pair_id": "430D5F94C730#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1924.wav",
+      "image": "AVQA_R1/train/images/sample_1924.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_1425.wav",
+      "image": "AVQA_R1/valid/images/sample_1425.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "48125C20BD038378757FA248D436047098C24ADF08ECE7B498713C6C862CAAD1",
+   "question": "is gibbon the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "gibbon",
+   "n_yes": 12,
+   "n_no": 38,
+   "pairs": [
+    {
+     "pair_id": "48125C20BD03#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1026.wav",
+      "image": "AVQA_R1/train/images/sample_1026.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1531.wav",
+      "image": "AVQA_R1/train/images/sample_1531.jpg"
+     }
+    },
+    {
+     "pair_id": "48125C20BD03#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1812.wav",
+      "image": "AVQA_R1/train/images/sample_1812.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1532.wav",
+      "image": "AVQA_R1/train/images/sample_1532.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "4B3D6E8A3073C6CB9604408266DD4C36FFB41139FD0AA188DBE965722365722E",
+   "question": "is people the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "people",
+   "n_yes": 5,
+   "n_no": 6,
+   "pairs": [
+    {
+     "pair_id": "4B3D6E8A3073#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_128.wav",
+      "image": "AVQA_R1/train/images/sample_128.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_142.wav",
+      "image": "AVQA_R1/train/images/sample_142.jpg"
+     }
+    },
+    {
+     "pair_id": "4B3D6E8A3073#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_378.wav",
+      "image": "AVQA_R1/train/images/sample_378.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_159.wav",
+      "image": "AVQA_R1/train/images/sample_159.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "4CAEF99617FE88EB0848E5566624538D28F0AE7C166C22826D79E7183BB16732",
+   "question": "is drive a nail the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "drive a nail",
+   "n_yes": 2,
+   "n_no": 3,
+   "pairs": [
+    {
+     "pair_id": "4CAEF99617FE#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1574.wav",
+      "image": "AVQA_R1/train/images/sample_1574.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1099.wav",
+      "image": "AVQA_R1/train/images/sample_1099.jpg"
+     }
+    },
+    {
+     "pair_id": "4CAEF99617FE#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1604.wav",
+      "image": "AVQA_R1/train/images/sample_1604.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_534.wav",
+      "image": "AVQA_R1/train/images/sample_534.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "4CC89F44915B76D6AD2564BCE6F0E2CC1B552CD3467C58F598E1A382BF7876E9",
+   "question": "is remote controlled aircraft the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "remote controlled aircraft",
+   "n_yes": 9,
+   "n_no": 17,
+   "pairs": [
+    {
+     "pair_id": "4CC89F44915B#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1076.wav",
+      "image": "AVQA_R1/train/images/sample_1076.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1069.wav",
+      "image": "AVQA_R1/train/images/sample_1069.jpg"
+     }
+    },
+    {
+     "pair_id": "4CC89F44915B#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1107.wav",
+      "image": "AVQA_R1/train/images/sample_1107.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1291.wav",
+      "image": "AVQA_R1/train/images/sample_1291.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "4E954102734B5BE3F67D34A28CCB9B1B1C5D5CE81C4B95F69B1674C0B84131E4",
+   "question": "is human voice the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "human voice",
+   "n_yes": 2,
+   "n_no": 2,
+   "pairs": [
+    {
+     "pair_id": "4E954102734B#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_223.wav",
+      "image": "AVQA_R1/train/images/sample_223.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_1392.wav",
+      "image": "AVQA_R1/valid/images/sample_1392.jpg"
+     }
+    },
+    {
+     "pair_id": "4E954102734B#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_4486.wav",
+      "image": "AVQA_R1/train/images/sample_4486.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_53.wav",
+      "image": "AVQA_R1/valid/images/sample_53.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "4F3193E05647CDFF40D716E384330D2F7754B600CC6B515CFCE21DB67FA498AD",
+   "question": "is machine sound the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "machine sound",
+   "n_yes": 51,
+   "n_no": 91,
+   "pairs": [
+    {
+     "pair_id": "4F3193E05647#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1135.wav",
+      "image": "AVQA_R1/train/images/sample_1135.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1001.wav",
+      "image": "AVQA_R1/train/images/sample_1001.jpg"
+     }
+    },
+    {
+     "pair_id": "4F3193E05647#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1175.wav",
+      "image": "AVQA_R1/train/images/sample_1175.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1019.wav",
+      "image": "AVQA_R1/train/images/sample_1019.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "51DCA7C98AF5FA83DCF59EB8B34ECD3729C114C5844FA73FB03C433CDAD81EF9",
+   "question": "is wind the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "wind",
+   "n_yes": 32,
+   "n_no": 25,
+   "pairs": [
+    {
+     "pair_id": "51DCA7C98AF5#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1140.wav",
+      "image": "AVQA_R1/train/images/sample_1140.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_122.wav",
+      "image": "AVQA_R1/train/images/sample_122.jpg"
+     }
+    },
+    {
+     "pair_id": "51DCA7C98AF5#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_224.wav",
+      "image": "AVQA_R1/train/images/sample_224.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_163.wav",
+      "image": "AVQA_R1/train/images/sample_163.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "5281879CF441AB82E13B392EF8B6B14C6543E37922CF300678862C14038F777C",
+   "question": "is it's windy the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "it's windy",
+   "n_yes": 14,
+   "n_no": 5,
+   "pairs": [
+    {
+     "pair_id": "5281879CF441#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2911.wav",
+      "image": "AVQA_R1/train/images/sample_2911.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_258.wav",
+      "image": "AVQA_R1/train/images/sample_258.jpg"
+     }
+    },
+    {
+     "pair_id": "5281879CF441#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2916.wav",
+      "image": "AVQA_R1/train/images/sample_2916.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_823.wav",
+      "image": "AVQA_R1/train/images/sample_823.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "52F164F3E944D7F55160CB2BD0F11D650101A41598A31BB6E0D7E89B1E0E1A23",
+   "question": "is firecrackers the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "firecrackers",
+   "n_yes": 34,
+   "n_no": 25,
+   "pairs": [
+    {
+     "pair_id": "52F164F3E944#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1279.wav",
+      "image": "AVQA_R1/train/images/sample_1279.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1141.wav",
+      "image": "AVQA_R1/train/images/sample_1141.jpg"
+     }
+    },
+    {
+     "pair_id": "52F164F3E944#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1624.wav",
+      "image": "AVQA_R1/train/images/sample_1624.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1244.wav",
+      "image": "AVQA_R1/train/images/sample_1244.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "55E6AB1D3D91A5F2358F5AF78D68C1AEFDC5BBD2BC50E790FB867D6116B622F0",
+   "question": "is cock the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "cock",
+   "n_yes": 3,
+   "n_no": 18,
+   "pairs": [
+    {
+     "pair_id": "55E6AB1D3D91#0",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_307.wav",
+      "image": "AVQA_R1/valid/images/sample_307.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1635.wav",
+      "image": "AVQA_R1/train/images/sample_1635.jpg"
+     }
+    },
+    {
+     "pair_id": "55E6AB1D3D91#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_79.wav",
+      "image": "AVQA_R1/valid/images/sample_79.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2301.wav",
+      "image": "AVQA_R1/train/images/sample_2301.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "56D7C2FEFC8D4BDFF2F0A06F792F94B50F71EAD28275D45C5C83C85438D416AE",
+   "question": "is cockcrow the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "cockcrow",
+   "n_yes": 5,
+   "n_no": 10,
+   "pairs": [
+    {
+     "pair_id": "56D7C2FEFC8D#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_370.wav",
+      "image": "AVQA_R1/train/images/sample_370.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_3023.wav",
+      "image": "AVQA_R1/train/images/sample_3023.jpg"
+     }
+    },
+    {
+     "pair_id": "56D7C2FEFC8D#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_1196.wav",
+      "image": "AVQA_R1/valid/images/sample_1196.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_3109.wav",
+      "image": "AVQA_R1/train/images/sample_3109.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "571B8707E94FAFFB0C24A28C8752338555DFE04A164969D89A3443F425A74172",
+   "question": "is goose the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "goose",
+   "n_yes": 6,
+   "n_no": 5,
+   "pairs": [
+    {
+     "pair_id": "571B8707E94F#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1917.wav",
+      "image": "AVQA_R1/train/images/sample_1917.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_594.wav",
+      "image": "AVQA_R1/valid/images/sample_594.jpg"
+     }
+    },
+    {
+     "pair_id": "571B8707E94F#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2025.wav",
+      "image": "AVQA_R1/train/images/sample_2025.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_598.wav",
+      "image": "AVQA_R1/valid/images/sample_598.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "59BB4DB2F0D7E0F822CEE2322063A3606913F9DF69DCC17F688236129ABC5193",
+   "question": "is birdsong the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "birdsong",
+   "n_yes": 22,
+   "n_no": 34,
+   "pairs": [
+    {
+     "pair_id": "59BB4DB2F0D7#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1959.wav",
+      "image": "AVQA_R1/train/images/sample_1959.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1122.wav",
+      "image": "AVQA_R1/train/images/sample_1122.jpg"
+     }
+    },
+    {
+     "pair_id": "59BB4DB2F0D7#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1977.wav",
+      "image": "AVQA_R1/train/images/sample_1977.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1265.wav",
+      "image": "AVQA_R1/train/images/sample_1265.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "59DF992B26A6646E88858140BB1025ABEF48352D422985029897D794F8E31569",
+   "question": "is owl the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "owl",
+   "n_yes": 3,
+   "n_no": 16,
+   "pairs": [
+    {
+     "pair_id": "59DF992B26A6#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2172.wav",
+      "image": "AVQA_R1/train/images/sample_2172.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1538.wav",
+      "image": "AVQA_R1/train/images/sample_1538.jpg"
+     }
+    },
+    {
+     "pair_id": "59DF992B26A6#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2328.wav",
+      "image": "AVQA_R1/train/images/sample_2328.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_172.wav",
+      "image": "AVQA_R1/train/images/sample_172.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "59E4F5508F87A17F7CEC120119EA0E1F6B699CFB18E6EAD7E1CF6E741375D4F7",
+   "question": "is train horn the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "train horn",
+   "n_yes": 24,
+   "n_no": 86,
+   "pairs": [
+    {
+     "pair_id": "59E4F5508F87#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1274.wav",
+      "image": "AVQA_R1/train/images/sample_1274.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1143.wav",
+      "image": "AVQA_R1/train/images/sample_1143.jpg"
+     }
+    },
+    {
+     "pair_id": "59E4F5508F87#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1281.wav",
+      "image": "AVQA_R1/train/images/sample_1281.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1191.wav",
+      "image": "AVQA_R1/train/images/sample_1191.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "5B343C315D0502692C9DD0DEA16B6AA9885DEFCA0D83C3948941C7B05E69A42F",
+   "question": "is duck the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "duck",
+   "n_yes": 7,
+   "n_no": 15,
+   "pairs": [
+    {
+     "pair_id": "5B343C315D05#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1479.wav",
+      "image": "AVQA_R1/train/images/sample_1479.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_4470.wav",
+      "image": "AVQA_R1/train/images/sample_4470.jpg"
+     }
+    },
+    {
+     "pair_id": "5B343C315D05#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1677.wav",
+      "image": "AVQA_R1/train/images/sample_1677.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_178.wav",
+      "image": "AVQA_R1/valid/images/sample_178.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "5D78FDF276A5968AB772AB17EE1A755CA75EAE4630DF073B56939D9EEEBA54C0",
+   "question": "is gun fire the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "gun fire",
+   "n_yes": 2,
+   "n_no": 48,
+   "pairs": [
+    {
+     "pair_id": "5D78FDF276A5#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2288.wav",
+      "image": "AVQA_R1/train/images/sample_2288.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1152.wav",
+      "image": "AVQA_R1/train/images/sample_1152.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "625E495200C5197E3D4B07E12E06579E1D6F1B81CE60EEB8E5DEE2C18810F055",
+   "question": "is tractor the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "tractor",
+   "n_yes": 3,
+   "n_no": 11,
+   "pairs": [
+    {
+     "pair_id": "625E495200C5#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_377.wav",
+      "image": "AVQA_R1/train/images/sample_377.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2082.wav",
+      "image": "AVQA_R1/train/images/sample_2082.jpg"
+     }
+    },
+    {
+     "pair_id": "625E495200C5#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_751.wav",
+      "image": "AVQA_R1/train/images/sample_751.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2097.wav",
+      "image": "AVQA_R1/train/images/sample_2097.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "6739AFBA7FFFBA31979B727C746395015136A65637B72D6F9A9C054B4C5F5A14",
+   "question": "is rain the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "rain",
+   "n_yes": 6,
+   "n_no": 21,
+   "pairs": [
+    {
+     "pair_id": "6739AFBA7FFF#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2252.wav",
+      "image": "AVQA_R1/train/images/sample_2252.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2318.wav",
+      "image": "AVQA_R1/train/images/sample_2318.jpg"
+     }
+    },
+    {
+     "pair_id": "6739AFBA7FFF#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_649.wav",
+      "image": "AVQA_R1/train/images/sample_649.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_3067.wav",
+      "image": "AVQA_R1/train/images/sample_3067.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "68C9F274A5F80B883630A70EDBBB47EA8520DFB272CF31EBF3D5EFD73C9EFB38",
+   "question": "is swallow the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "swallow",
+   "n_yes": 3,
+   "n_no": 2,
+   "pairs": [
+    {
+     "pair_id": "68C9F274A5F8#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1763.wav",
+      "image": "AVQA_R1/train/images/sample_1763.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_871.wav",
+      "image": "AVQA_R1/train/images/sample_871.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "6E4BC1DE2FB15F6628F48AD246D370229492373E0832C00521A5C493FBAB292A",
+   "question": "is cowbell the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "cowbell",
+   "n_yes": 3,
+   "n_no": 4,
+   "pairs": [
+    {
+     "pair_id": "6E4BC1DE2FB1#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3374.wav",
+      "image": "AVQA_R1/train/images/sample_3374.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1332.wav",
+      "image": "AVQA_R1/train/images/sample_1332.jpg"
+     }
+    },
+    {
+     "pair_id": "6E4BC1DE2FB1#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_704.wav",
+      "image": "AVQA_R1/valid/images/sample_704.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1381.wav",
+      "image": "AVQA_R1/train/images/sample_1381.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "7132F3E474E4CCE16374516BA13BA613CE028DD6E93396FF5415A12113ACE030",
+   "question": "is cut grass the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "cut grass",
+   "n_yes": 2,
+   "n_no": 6,
+   "pairs": [
+    {
+     "pair_id": "7132F3E474E4#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_429.wav",
+      "image": "AVQA_R1/train/images/sample_429.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1393.wav",
+      "image": "AVQA_R1/train/images/sample_1393.jpg"
+     }
+    },
+    {
+     "pair_id": "7132F3E474E4#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_807.wav",
+      "image": "AVQA_R1/valid/images/sample_807.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2094.wav",
+      "image": "AVQA_R1/train/images/sample_2094.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "752876C0FE7F531961D1EFE9CB250880D94168582174CDD1D973662EC82C9BD7",
+   "question": "is sound of rain the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "sound of rain",
+   "n_yes": 13,
+   "n_no": 20,
+   "pairs": [
+    {
+     "pair_id": "752876C0FE7F#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1864.wav",
+      "image": "AVQA_R1/train/images/sample_1864.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_1007.wav",
+      "image": "AVQA_R1/valid/images/sample_1007.jpg"
+     }
+    },
+    {
+     "pair_id": "752876C0FE7F#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1941.wav",
+      "image": "AVQA_R1/train/images/sample_1941.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_1025.wav",
+      "image": "AVQA_R1/valid/images/sample_1025.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "77C920BB67AED1B2BFE81D0E66B9550CAEC9E4F07B94461C0932DFEAF0C0FE66",
+   "question": "is voice the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "voice",
+   "n_yes": 19,
+   "n_no": 43,
+   "pairs": [
+    {
+     "pair_id": "77C920BB67AE#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1037.wav",
+      "image": "AVQA_R1/train/images/sample_1037.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_109.wav",
+      "image": "AVQA_R1/train/images/sample_109.jpg"
+     }
+    },
+    {
+     "pair_id": "77C920BB67AE#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1282.wav",
+      "image": "AVQA_R1/train/images/sample_1282.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1237.wav",
+      "image": "AVQA_R1/train/images/sample_1237.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "7B21328B79C07E4DD4271625724B1CBB362E82D37F587F49B11D8400F01AEF9C",
+   "question": "is helicopter the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "helicopter",
+   "n_yes": 31,
+   "n_no": 86,
+   "pairs": [
+    {
+     "pair_id": "7B21328B79C0#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1173.wav",
+      "image": "AVQA_R1/train/images/sample_1173.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1095.wav",
+      "image": "AVQA_R1/train/images/sample_1095.jpg"
+     }
+    },
+    {
+     "pair_id": "7B21328B79C0#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1276.wav",
+      "image": "AVQA_R1/train/images/sample_1276.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1179.wav",
+      "image": "AVQA_R1/train/images/sample_1179.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "7E7843F6ACD1703C4C26DE271F24E50EFA20A515F4D068951A28E07CE26BD0F5",
+   "question": "is turkey the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "turkey",
+   "n_yes": 11,
+   "n_no": 15,
+   "pairs": [
+    {
+     "pair_id": "7E7843F6ACD1#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2077.wav",
+      "image": "AVQA_R1/train/images/sample_2077.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2029.wav",
+      "image": "AVQA_R1/train/images/sample_2029.jpg"
+     }
+    },
+    {
+     "pair_id": "7E7843F6ACD1#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_213.wav",
+      "image": "AVQA_R1/train/images/sample_213.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2240.wav",
+      "image": "AVQA_R1/train/images/sample_2240.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "8311D1D41F08DC78461D52CC81FDADC3342E70F2BA06AF51043CB10133570673",
+   "question": "is sheep the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "sheep",
+   "n_yes": 2,
+   "n_no": 10,
+   "pairs": [
+    {
+     "pair_id": "8311D1D41F08#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1695.wav",
+      "image": "AVQA_R1/train/images/sample_1695.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2174.wav",
+      "image": "AVQA_R1/train/images/sample_2174.jpg"
+     }
+    },
+    {
+     "pair_id": "8311D1D41F08#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_466.wav",
+      "image": "AVQA_R1/valid/images/sample_466.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2665.wav",
+      "image": "AVQA_R1/train/images/sample_2665.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "89B9931C9B19C7EABB37F9D8EF67FE331C259D104EE0CD426ECDC4DBE20E7120",
+   "question": "is lion the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "lion",
+   "n_yes": 2,
+   "n_no": 12,
+   "pairs": [
+    {
+     "pair_id": "89B9931C9B19#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1915.wav",
+      "image": "AVQA_R1/train/images/sample_1915.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2353.wav",
+      "image": "AVQA_R1/train/images/sample_2353.jpg"
+     }
+    },
+    {
+     "pair_id": "89B9931C9B19#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_470.wav",
+      "image": "AVQA_R1/train/images/sample_470.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_267.wav",
+      "image": "AVQA_R1/train/images/sample_267.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "8F1F9A92F6E9B2E27056355A411CAEAD202610534C4976311F13950B4DCE1E40",
+   "question": "is machine gun fire the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "machine gun fire",
+   "n_yes": 7,
+   "n_no": 140,
+   "pairs": [
+    {
+     "pair_id": "8F1F9A92F6E9#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1776.wav",
+      "image": "AVQA_R1/train/images/sample_1776.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1066.wav",
+      "image": "AVQA_R1/train/images/sample_1066.jpg"
+     }
+    },
+    {
+     "pair_id": "8F1F9A92F6E9#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_693.wav",
+      "image": "AVQA_R1/train/images/sample_693.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1102.wav",
+      "image": "AVQA_R1/train/images/sample_1102.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "9119E419FBA6214BEFA89718B4326C19BB27ABFD35A8E4FDB41DD559B931EDE5",
+   "question": "is siren the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "siren",
+   "n_yes": 30,
+   "n_no": 68,
+   "pairs": [
+    {
+     "pair_id": "9119E419FBA6#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1023.wav",
+      "image": "AVQA_R1/train/images/sample_1023.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1194.wav",
+      "image": "AVQA_R1/train/images/sample_1194.jpg"
+     }
+    },
+    {
+     "pair_id": "9119E419FBA6#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1372.wav",
+      "image": "AVQA_R1/train/images/sample_1372.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1252.wav",
+      "image": "AVQA_R1/train/images/sample_1252.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "919B251004EE05B0CB20BA15007D5D233B807F6D67B8FEC4458387B268FD9454",
+   "question": "is uav the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "uav",
+   "n_yes": 2,
+   "n_no": 7,
+   "pairs": [
+    {
+     "pair_id": "919B251004EE#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1900.wav",
+      "image": "AVQA_R1/train/images/sample_1900.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_319.wav",
+      "image": "AVQA_R1/train/images/sample_319.jpg"
+     }
+    },
+    {
+     "pair_id": "919B251004EE#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3010.wav",
+      "image": "AVQA_R1/train/images/sample_3010.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_380.wav",
+      "image": "AVQA_R1/train/images/sample_380.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "939E2C580EBD60661DA2E8CD88058A45222840214DF2347724811B984736A0BB",
+   "question": "is dog the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "dog",
+   "n_yes": 14,
+   "n_no": 74,
+   "pairs": [
+    {
+     "pair_id": "939E2C580EBD#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_155.wav",
+      "image": "AVQA_R1/train/images/sample_155.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1241.wav",
+      "image": "AVQA_R1/train/images/sample_1241.jpg"
+     }
+    },
+    {
+     "pair_id": "939E2C580EBD#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3774.wav",
+      "image": "AVQA_R1/train/images/sample_3774.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1383.wav",
+      "image": "AVQA_R1/train/images/sample_1383.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "95D51A1A4563BF8D0ADDD791135E878FF947DBAC07632C3B7C38BA2A3AFCB3BF",
+   "question": "is electric shaver the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "electric shaver",
+   "n_yes": 3,
+   "n_no": 10,
+   "pairs": [
+    {
+     "pair_id": "95D51A1A4563#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3491.wav",
+      "image": "AVQA_R1/train/images/sample_3491.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1739.wav",
+      "image": "AVQA_R1/train/images/sample_1739.jpg"
+     }
+    },
+    {
+     "pair_id": "95D51A1A4563#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3667.wav",
+      "image": "AVQA_R1/train/images/sample_3667.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1791.wav",
+      "image": "AVQA_R1/train/images/sample_1791.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "97AE51F42707BD41F3872F45C0C3C27F16B4598A1DDBD59482E51B8B8FB46376",
+   "question": "is car whistle the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "car whistle",
+   "n_yes": 2,
+   "n_no": 10,
+   "pairs": [
+    {
+     "pair_id": "97AE51F42707#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_101.wav",
+      "image": "AVQA_R1/train/images/sample_101.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1664.wav",
+      "image": "AVQA_R1/train/images/sample_1664.jpg"
+     }
+    },
+    {
+     "pair_id": "97AE51F42707#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_183.wav",
+      "image": "AVQA_R1/train/images/sample_183.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1725.wav",
+      "image": "AVQA_R1/train/images/sample_1725.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "98BB6F38994B25E8A12CF49C75C8621CB1B06859582C46809AB2F9CCBF6D6EAA",
+   "question": "is ambulance the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "ambulance",
+   "n_yes": 13,
+   "n_no": 35,
+   "pairs": [
+    {
+     "pair_id": "98BB6F38994B#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1248.wav",
+      "image": "AVQA_R1/train/images/sample_1248.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1318.wav",
+      "image": "AVQA_R1/train/images/sample_1318.jpg"
+     }
+    },
+    {
+     "pair_id": "98BB6F38994B#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1571.wav",
+      "image": "AVQA_R1/train/images/sample_1571.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1653.wav",
+      "image": "AVQA_R1/train/images/sample_1653.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "99CD032B345903FD8D66831AF5C8C538D64F11C74DC78C29D4909B5065CDAD68",
+   "question": "is quack the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "quack",
+   "n_yes": 2,
+   "n_no": 3,
+   "pairs": [
+    {
+     "pair_id": "99CD032B3459#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_247.wav",
+      "image": "AVQA_R1/train/images/sample_247.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_699.wav",
+      "image": "AVQA_R1/train/images/sample_699.jpg"
+     }
+    },
+    {
+     "pair_id": "99CD032B3459#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2997.wav",
+      "image": "AVQA_R1/train/images/sample_2997.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_739.wav",
+      "image": "AVQA_R1/train/images/sample_739.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "9AC9B21A6DF7182A2B2302BCDA0DB2D81DFEAB285FB837C93284603409FCFBD9",
+   "question": "is honeybee the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "honeybee",
+   "n_yes": 8,
+   "n_no": 38,
+   "pairs": [
+    {
+     "pair_id": "9AC9B21A6DF7#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1730.wav",
+      "image": "AVQA_R1/train/images/sample_1730.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1458.wav",
+      "image": "AVQA_R1/train/images/sample_1458.jpg"
+     }
+    },
+    {
+     "pair_id": "9AC9B21A6DF7#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2439.wav",
+      "image": "AVQA_R1/train/images/sample_2439.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1582.wav",
+      "image": "AVQA_R1/train/images/sample_1582.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "9E7022A57537866643BB33F7AF565E71D3A2F5C3A715B8B04D37476EA40A9C82",
+   "question": "is dog's bark the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "dog's bark",
+   "n_yes": 11,
+   "n_no": 46,
+   "pairs": [
+    {
+     "pair_id": "9E7022A57537#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2150.wav",
+      "image": "AVQA_R1/train/images/sample_2150.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1249.wav",
+      "image": "AVQA_R1/train/images/sample_1249.jpg"
+     }
+    },
+    {
+     "pair_id": "9E7022A57537#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2965.wav",
+      "image": "AVQA_R1/train/images/sample_2965.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1270.wav",
+      "image": "AVQA_R1/train/images/sample_1270.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "A8296777318AC3E34F8ECD2AA34480AD07D0050A29B54B8D66BD28CF207FF81F",
+   "question": "is croak the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "croak",
+   "n_yes": 7,
+   "n_no": 3,
+   "pairs": [
+    {
+     "pair_id": "A8296777318A#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2344.wav",
+      "image": "AVQA_R1/train/images/sample_2344.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_209.wav",
+      "image": "AVQA_R1/valid/images/sample_209.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "A87585FE3EC8030ECDA5CCF113F7B4BFA1E84E39AB24A84B67264EC183D800D7",
+   "question": "is hail the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "hail",
+   "n_yes": 15,
+   "n_no": 100,
+   "pairs": [
+    {
+     "pair_id": "A87585FE3EC8#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1537.wav",
+      "image": "AVQA_R1/train/images/sample_1537.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1195.wav",
+      "image": "AVQA_R1/train/images/sample_1195.jpg"
+     }
+    },
+    {
+     "pair_id": "A87585FE3EC8#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1856.wav",
+      "image": "AVQA_R1/train/images/sample_1856.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1268.wav",
+      "image": "AVQA_R1/train/images/sample_1268.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "AB82BBD54DC58F3D74FEAF8CB0EF27E28CDB9F10477143174E986E801FF766BC",
+   "question": "is magpie the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "magpie",
+   "n_yes": 2,
+   "n_no": 11,
+   "pairs": [
+    {
+     "pair_id": "AB82BBD54DC5#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2484.wav",
+      "image": "AVQA_R1/train/images/sample_2484.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2109.wav",
+      "image": "AVQA_R1/train/images/sample_2109.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "AF511E292BF1B4EBCE13C792323A1111AC3CDE442E8DBC24A24C896BB4859A0E",
+   "question": "is music the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "music",
+   "n_yes": 9,
+   "n_no": 31,
+   "pairs": [
+    {
+     "pair_id": "AF511E292BF1#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1307.wav",
+      "image": "AVQA_R1/train/images/sample_1307.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1344.wav",
+      "image": "AVQA_R1/train/images/sample_1344.jpg"
+     }
+    },
+    {
+     "pair_id": "AF511E292BF1#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1871.wav",
+      "image": "AVQA_R1/train/images/sample_1871.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1366.wav",
+      "image": "AVQA_R1/train/images/sample_1366.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "B11A8237B1FA1E543A3676B4A09EE8744988DAC1EABE670A8AF2433F13284AF9",
+   "question": "is a car the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "a car",
+   "n_yes": 4,
+   "n_no": 7,
+   "pairs": [
+    {
+     "pair_id": "B11A8237B1FA#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_277.wav",
+      "image": "AVQA_R1/train/images/sample_277.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_121.wav",
+      "image": "AVQA_R1/train/images/sample_121.jpg"
+     }
+    },
+    {
+     "pair_id": "B11A8237B1FA#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_4460.wav",
+      "image": "AVQA_R1/train/images/sample_4460.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2685.wav",
+      "image": "AVQA_R1/train/images/sample_2685.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "B486DFC1DEC631175444D7D5FEDF26F037DD1E106EF6CF05DA25E6E1E1067231",
+   "question": "is the train whistled the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "the train whistled",
+   "n_yes": 5,
+   "n_no": 26,
+   "pairs": [
+    {
+     "pair_id": "B486DFC1DEC6#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1119.wav",
+      "image": "AVQA_R1/train/images/sample_1119.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2050.wav",
+      "image": "AVQA_R1/train/images/sample_2050.jpg"
+     }
+    },
+    {
+     "pair_id": "B486DFC1DEC6#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2122.wav",
+      "image": "AVQA_R1/train/images/sample_2122.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2116.wav",
+      "image": "AVQA_R1/train/images/sample_2116.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "B924751AD163F29E02CE1FAA211E76839A941B120E5DA65F813B96FECD7CA189",
+   "question": "is water the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "water",
+   "n_yes": 14,
+   "n_no": 7,
+   "pairs": [
+    {
+     "pair_id": "B924751AD163#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_136.wav",
+      "image": "AVQA_R1/train/images/sample_136.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_609.wav",
+      "image": "AVQA_R1/train/images/sample_609.jpg"
+     }
+    },
+    {
+     "pair_id": "B924751AD163#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_179.wav",
+      "image": "AVQA_R1/train/images/sample_179.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_12.wav",
+      "image": "AVQA_R1/valid/images/sample_12.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "B92868229F1B6EFDFE69686E895329D5B5E9970D1EDC84CBCC4E4A8E94F4118B",
+   "question": "is motorboat the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "motorboat",
+   "n_yes": 31,
+   "n_no": 50,
+   "pairs": [
+    {
+     "pair_id": "B92868229F1B#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1103.wav",
+      "image": "AVQA_R1/train/images/sample_1103.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1324.wav",
+      "image": "AVQA_R1/train/images/sample_1324.jpg"
+     }
+    },
+    {
+     "pair_id": "B92868229F1B#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1277.wav",
+      "image": "AVQA_R1/train/images/sample_1277.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1382.wav",
+      "image": "AVQA_R1/train/images/sample_1382.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "BB0100357011AB7CA4114562136A632F6177502C1264CE9118BD13DA25211A60",
+   "question": "is toy car the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "toy car",
+   "n_yes": 2,
+   "n_no": 15,
+   "pairs": [
+    {
+     "pair_id": "BB0100357011#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2723.wav",
+      "image": "AVQA_R1/train/images/sample_2723.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1327.wav",
+      "image": "AVQA_R1/train/images/sample_1327.jpg"
+     }
+    },
+    {
+     "pair_id": "BB0100357011#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_1206.wav",
+      "image": "AVQA_R1/valid/images/sample_1206.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1347.wav",
+      "image": "AVQA_R1/train/images/sample_1347.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "BB9495BDD985FB3CA663E084E29D0AA1C0E16675DEEE5F9F7E3895D7EDBB78CA",
+   "question": "is water flow sound the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "water flow sound",
+   "n_yes": 2,
+   "n_no": 5,
+   "pairs": [
+    {
+     "pair_id": "BB9495BDD985#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2070.wav",
+      "image": "AVQA_R1/train/images/sample_2070.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2307.wav",
+      "image": "AVQA_R1/train/images/sample_2307.jpg"
+     }
+    },
+    {
+     "pair_id": "BB9495BDD985#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2102.wav",
+      "image": "AVQA_R1/train/images/sample_2102.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2309.wav",
+      "image": "AVQA_R1/train/images/sample_2309.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "BBEDCA6ED56CFA1AA2AE4E9CC27875B5E324A2B2F7F934B9BD5B82595AB64B57",
+   "question": "is fire engine siren the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "fire engine siren",
+   "n_yes": 97,
+   "n_no": 157,
+   "pairs": [
+    {
+     "pair_id": "BBEDCA6ED56C#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1059.wav",
+      "image": "AVQA_R1/train/images/sample_1059.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1061.wav",
+      "image": "AVQA_R1/train/images/sample_1061.jpg"
+     }
+    },
+    {
+     "pair_id": "BBEDCA6ED56C#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1086.wav",
+      "image": "AVQA_R1/train/images/sample_1086.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1081.wav",
+      "image": "AVQA_R1/train/images/sample_1081.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "BC3B0AE46C8721F48D6199CAF28CF8475DAA9E888F54DF437B6D122710BB3368",
+   "question": "is fire engine the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "fire engine",
+   "n_yes": 5,
+   "n_no": 13,
+   "pairs": [
+    {
+     "pair_id": "BC3B0AE46C87#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_445.wav",
+      "image": "AVQA_R1/train/images/sample_445.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2016.wav",
+      "image": "AVQA_R1/train/images/sample_2016.jpg"
+     }
+    },
+    {
+     "pair_id": "BC3B0AE46C87#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_496.wav",
+      "image": "AVQA_R1/train/images/sample_496.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2072.wav",
+      "image": "AVQA_R1/train/images/sample_2072.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "C36D2D6F608475F3382512515AD15D790E2B10B7F1DE4E1151CD3EA387206A94",
+   "question": "is geese crow the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "geese crow",
+   "n_yes": 3,
+   "n_no": 3,
+   "pairs": [
+    {
+     "pair_id": "C36D2D6F6084#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_28.wav",
+      "image": "AVQA_R1/train/images/sample_28.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_1297.wav",
+      "image": "AVQA_R1/valid/images/sample_1297.jpg"
+     }
+    },
+    {
+     "pair_id": "C36D2D6F6084#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_44.wav",
+      "image": "AVQA_R1/train/images/sample_44.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_1564.wav",
+      "image": "AVQA_R1/valid/images/sample_1564.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "C553375BED520A16DBEC7E16DC4D5A37319B8CE1CBEA874F5AC7EC48AF5A7673",
+   "question": "is automobile the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "automobile",
+   "n_yes": 13,
+   "n_no": 59,
+   "pairs": [
+    {
+     "pair_id": "C553375BED52#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1357.wav",
+      "image": "AVQA_R1/train/images/sample_1357.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1121.wav",
+      "image": "AVQA_R1/train/images/sample_1121.jpg"
+     }
+    },
+    {
+     "pair_id": "C553375BED52#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1526.wav",
+      "image": "AVQA_R1/train/images/sample_1526.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1336.wav",
+      "image": "AVQA_R1/train/images/sample_1336.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "C7A7967940830FE146C1DBB410A95D9CF59D3E9749C6EFA2BFB7E6EE49161B9F",
+   "question": "is bus the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "bus",
+   "n_yes": 22,
+   "n_no": 65,
+   "pairs": [
+    {
+     "pair_id": "C7A796794083#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1186.wav",
+      "image": "AVQA_R1/train/images/sample_1186.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1698.wav",
+      "image": "AVQA_R1/train/images/sample_1698.jpg"
+     }
+    },
+    {
+     "pair_id": "C7A796794083#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1365.wav",
+      "image": "AVQA_R1/train/images/sample_1365.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1709.wav",
+      "image": "AVQA_R1/train/images/sample_1709.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "C7E67FB5E22A778FA0D0F6C3A8EBB2B16BCFA6E4F8E580CB970B925441BD7083",
+   "question": "is smoke detector the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "smoke detector",
+   "n_yes": 4,
+   "n_no": 30,
+   "pairs": [
+    {
+     "pair_id": "C7E67FB5E22A#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1176.wav",
+      "image": "AVQA_R1/train/images/sample_1176.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1087.wav",
+      "image": "AVQA_R1/train/images/sample_1087.jpg"
+     }
+    },
+    {
+     "pair_id": "C7E67FB5E22A#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_336.wav",
+      "image": "AVQA_R1/train/images/sample_336.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1190.wav",
+      "image": "AVQA_R1/train/images/sample_1190.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "C8C60C31D3606488D5DE1F3BBAC0E25BC23D641CC274C43BA74A4CB8EE6239D2",
+   "question": "is motorcycle the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "motorcycle",
+   "n_yes": 51,
+   "n_no": 231,
+   "pairs": [
+    {
+     "pair_id": "C8C60C31D360#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1421.wav",
+      "image": "AVQA_R1/train/images/sample_1421.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1018.wav",
+      "image": "AVQA_R1/train/images/sample_1018.jpg"
+     }
+    },
+    {
+     "pair_id": "C8C60C31D360#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1455.wav",
+      "image": "AVQA_R1/train/images/sample_1455.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1288.wav",
+      "image": "AVQA_R1/train/images/sample_1288.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "CB0F24864A92A8D41B40F1692F138588B618D503B8C9B8C1BE9CF45B89BA4082",
+   "question": "is engine the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "engine",
+   "n_yes": 5,
+   "n_no": 13,
+   "pairs": [
+    {
+     "pair_id": "CB0F24864A92#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1010.wav",
+      "image": "AVQA_R1/train/images/sample_1010.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1029.wav",
+      "image": "AVQA_R1/train/images/sample_1029.jpg"
+     }
+    },
+    {
+     "pair_id": "CB0F24864A92#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3442.wav",
+      "image": "AVQA_R1/train/images/sample_3442.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_212.wav",
+      "image": "AVQA_R1/train/images/sample_212.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "CE2E52DD3EE146D0C1EDC821C17E3C83C6F7BFD554B1761C2927277C045545E7",
+   "question": "is car horn the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "car horn",
+   "n_yes": 142,
+   "n_no": 90,
+   "pairs": [
+    {
+     "pair_id": "CE2E52DD3EE1#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1351.wav",
+      "image": "AVQA_R1/train/images/sample_1351.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_143.wav",
+      "image": "AVQA_R1/train/images/sample_143.jpg"
+     }
+    },
+    {
+     "pair_id": "CE2E52DD3EE1#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1394.wav",
+      "image": "AVQA_R1/train/images/sample_1394.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1563.wav",
+      "image": "AVQA_R1/train/images/sample_1563.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "D04AA7AA4A423B27BC6CFB9A4ED8EBA96DF55175BB991CEC054340D2A251D937",
+   "question": "is police car the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "police car",
+   "n_yes": 31,
+   "n_no": 25,
+   "pairs": [
+    {
+     "pair_id": "D04AA7AA4A42#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1104.wav",
+      "image": "AVQA_R1/train/images/sample_1104.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1085.wav",
+      "image": "AVQA_R1/train/images/sample_1085.jpg"
+     }
+    },
+    {
+     "pair_id": "D04AA7AA4A42#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1512.wav",
+      "image": "AVQA_R1/train/images/sample_1512.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1171.wav",
+      "image": "AVQA_R1/train/images/sample_1171.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "D26089145ACF019EE32C65045B5A577402134C79168FA969267E77C719A855BE",
+   "question": "is underwater sound the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "underwater sound",
+   "n_yes": 4,
+   "n_no": 113,
+   "pairs": [
+    {
+     "pair_id": "D26089145ACF#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1846.wav",
+      "image": "AVQA_R1/train/images/sample_1846.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1118.wav",
+      "image": "AVQA_R1/train/images/sample_1118.jpg"
+     }
+    },
+    {
+     "pair_id": "D26089145ACF#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1909.wav",
+      "image": "AVQA_R1/train/images/sample_1909.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1133.wav",
+      "image": "AVQA_R1/train/images/sample_1133.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "D32EFEB564DB1C346F2E6909E56C0FAFE63C401FB786ECA2E6EC5D85945374BE",
+   "question": "is crying the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "crying",
+   "n_yes": 4,
+   "n_no": 4,
+   "pairs": [
+    {
+     "pair_id": "D32EFEB564DB#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2022.wav",
+      "image": "AVQA_R1/train/images/sample_2022.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2181.wav",
+      "image": "AVQA_R1/train/images/sample_2181.jpg"
+     }
+    },
+    {
+     "pair_id": "D32EFEB564DB#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_475.wav",
+      "image": "AVQA_R1/valid/images/sample_475.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2428.wav",
+      "image": "AVQA_R1/train/images/sample_2428.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "D506B36DD549116BC448C53C53363EB6D5C3D701706896478547EE2F9C3C5A86",
+   "question": "is police car siren the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "police car siren",
+   "n_yes": 73,
+   "n_no": 60,
+   "pairs": [
+    {
+     "pair_id": "D506B36DD549#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1131.wav",
+      "image": "AVQA_R1/train/images/sample_1131.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1111.wav",
+      "image": "AVQA_R1/train/images/sample_1111.jpg"
+     }
+    },
+    {
+     "pair_id": "D506B36DD549#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1150.wav",
+      "image": "AVQA_R1/train/images/sample_1150.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1113.wav",
+      "image": "AVQA_R1/train/images/sample_1113.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "D6BDB7E336DF97F7AADC8847C1EB2210EB2E1DF6E81A995E687C1E81AA3F3027",
+   "question": "is shot the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "shot",
+   "n_yes": 9,
+   "n_no": 53,
+   "pairs": [
+    {
+     "pair_id": "D6BDB7E336DF#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2018.wav",
+      "image": "AVQA_R1/train/images/sample_2018.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1678.wav",
+      "image": "AVQA_R1/train/images/sample_1678.jpg"
+     }
+    },
+    {
+     "pair_id": "D6BDB7E336DF#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2024.wav",
+      "image": "AVQA_R1/train/images/sample_2024.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1689.wav",
+      "image": "AVQA_R1/train/images/sample_1689.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "D88992D9A13082DE5821A9581869108CFA9F5156D50074B997B1F33BC2E0CE9C",
+   "question": "is automobile engine starting the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "automobile engine starting",
+   "n_yes": 13,
+   "n_no": 3,
+   "pairs": [
+    {
+     "pair_id": "D88992D9A130#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3426.wav",
+      "image": "AVQA_R1/train/images/sample_3426.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2401.wav",
+      "image": "AVQA_R1/train/images/sample_2401.jpg"
+     }
+    },
+    {
+     "pair_id": "D88992D9A130#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3437.wav",
+      "image": "AVQA_R1/train/images/sample_3437.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_701.wav",
+      "image": "AVQA_R1/train/images/sample_701.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "DDC5B8F3FC2C1409F3E3B8BE4512AA4083C9599E3D5E0E362F17C6D3ED07A482",
+   "question": "is ambulance whistle the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "ambulance whistle",
+   "n_yes": 4,
+   "n_no": 7,
+   "pairs": [
+    {
+     "pair_id": "DDC5B8F3FC2C#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_850.wav",
+      "image": "AVQA_R1/train/images/sample_850.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1168.wav",
+      "image": "AVQA_R1/train/images/sample_1168.jpg"
+     }
+    },
+    {
+     "pair_id": "DDC5B8F3FC2C#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_900.wav",
+      "image": "AVQA_R1/train/images/sample_900.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1172.wav",
+      "image": "AVQA_R1/train/images/sample_1172.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "DE448FBD5ECD72A849408A9EC9048E79F5C6340AFFBD56A0F91D2E603BAC69EA",
+   "question": "is fire engine whistle the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "fire engine whistle",
+   "n_yes": 7,
+   "n_no": 18,
+   "pairs": [
+    {
+     "pair_id": "DE448FBD5ECD#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_802.wav",
+      "image": "AVQA_R1/train/images/sample_802.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1101.wav",
+      "image": "AVQA_R1/train/images/sample_1101.jpg"
+     }
+    },
+    {
+     "pair_id": "DE448FBD5ECD#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_901.wav",
+      "image": "AVQA_R1/train/images/sample_901.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2076.wav",
+      "image": "AVQA_R1/train/images/sample_2076.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "DE739E6AEB49B01CEDE4DADA3BFBD1F608EC9521A8CD568DA63A94589DB406E1",
+   "question": "is horn the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "horn",
+   "n_yes": 25,
+   "n_no": 48,
+   "pairs": [
+    {
+     "pair_id": "DE739E6AEB49#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1330.wav",
+      "image": "AVQA_R1/train/images/sample_1330.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1296.wav",
+      "image": "AVQA_R1/train/images/sample_1296.jpg"
+     }
+    },
+    {
+     "pair_id": "DE739E6AEB49#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1718.wav",
+      "image": "AVQA_R1/train/images/sample_1718.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1300.wav",
+      "image": "AVQA_R1/train/images/sample_1300.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "DF3FC8337798AFA741C51684FFFA122F802E4B310AE4997FBDEA2A78A694DF1A",
+   "question": "is crows crow the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "crows crow",
+   "n_yes": 2,
+   "n_no": 4,
+   "pairs": [
+    {
+     "pair_id": "DF3FC8337798#0",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_410.wav",
+      "image": "AVQA_R1/valid/images/sample_410.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2139.wav",
+      "image": "AVQA_R1/train/images/sample_2139.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "DF8E622321E966D18308E83EB07936B20768A6538CAB1226402C88F088CD4A53",
+   "question": "is wind chime the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "wind chime",
+   "n_yes": 9,
+   "n_no": 54,
+   "pairs": [
+    {
+     "pair_id": "DF8E622321E9#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1304.wav",
+      "image": "AVQA_R1/train/images/sample_1304.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1478.wav",
+      "image": "AVQA_R1/train/images/sample_1478.jpg"
+     }
+    },
+    {
+     "pair_id": "DF8E622321E9#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1692.wav",
+      "image": "AVQA_R1/train/images/sample_1692.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1757.wav",
+      "image": "AVQA_R1/train/images/sample_1757.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "E2FBE5929308BE6839988D06196225DCCEC86B3BF43E8D17F905BAF3B7AEDCCD",
+   "question": "is a rooster crows the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "a rooster crows",
+   "n_yes": 5,
+   "n_no": 10,
+   "pairs": [
+    {
+     "pair_id": "E2FBE5929308#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2863.wav",
+      "image": "AVQA_R1/train/images/sample_2863.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_306.wav",
+      "image": "AVQA_R1/train/images/sample_306.jpg"
+     }
+    },
+    {
+     "pair_id": "E2FBE5929308#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2920.wav",
+      "image": "AVQA_R1/train/images/sample_2920.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_3121.wav",
+      "image": "AVQA_R1/train/images/sample_3121.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "E3BDA8C778694671357F86B648B36A671E12745D776DFCDABD167B660E2D3471",
+   "question": "is train the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "train",
+   "n_yes": 39,
+   "n_no": 242,
+   "pairs": [
+    {
+     "pair_id": "E3BDA8C77869#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1331.wav",
+      "image": "AVQA_R1/train/images/sample_1331.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1188.wav",
+      "image": "AVQA_R1/train/images/sample_1188.jpg"
+     }
+    },
+    {
+     "pair_id": "E3BDA8C77869#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1469.wav",
+      "image": "AVQA_R1/train/images/sample_1469.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1238.wav",
+      "image": "AVQA_R1/train/images/sample_1238.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "E57216EF1B9FA04418662AFDEBA2DB55060A07368222EA3040C67E7085C6631B",
+   "question": "is racing sound the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "racing sound",
+   "n_yes": 3,
+   "n_no": 10,
+   "pairs": [
+    {
+     "pair_id": "E57216EF1B9F#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2292.wav",
+      "image": "AVQA_R1/train/images/sample_2292.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1395.wav",
+      "image": "AVQA_R1/train/images/sample_1395.jpg"
+     }
+    },
+    {
+     "pair_id": "E57216EF1B9F#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_949.wav",
+      "image": "AVQA_R1/train/images/sample_949.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_2000.wav",
+      "image": "AVQA_R1/train/images/sample_2000.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "E8510C37AA3F49B29F66A465487362A9C2E9D6C6998AEED2A338EDE05DBFF314",
+   "question": "is engine acceleration the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "engine acceleration",
+   "n_yes": 13,
+   "n_no": 11,
+   "pairs": [
+    {
+     "pair_id": "E8510C37AA3F#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3405.wav",
+      "image": "AVQA_R1/train/images/sample_3405.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1082.wav",
+      "image": "AVQA_R1/train/images/sample_1082.jpg"
+     }
+    },
+    {
+     "pair_id": "E8510C37AA3F#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_3406.wav",
+      "image": "AVQA_R1/train/images/sample_3406.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1566.wav",
+      "image": "AVQA_R1/train/images/sample_1566.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "EF9D5421B1D8265AF3CD16F7856B6B50D506C7BA1BC4F3A592E06BF5D41AD99F",
+   "question": "is metro the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "metro",
+   "n_yes": 29,
+   "n_no": 31,
+   "pairs": [
+    {
+     "pair_id": "EF9D5421B1D8#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1508.wav",
+      "image": "AVQA_R1/train/images/sample_1508.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1670.wav",
+      "image": "AVQA_R1/train/images/sample_1670.jpg"
+     }
+    },
+    {
+     "pair_id": "EF9D5421B1D8#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1993.wav",
+      "image": "AVQA_R1/train/images/sample_1993.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_174.wav",
+      "image": "AVQA_R1/train/images/sample_174.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "F4B31F10D1F32B1CCF3FF31F0E3238A43474C0BD0EEEF97FF0F70DE03175EAFA",
+   "question": "is knock the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "knock",
+   "n_yes": 4,
+   "n_no": 5,
+   "pairs": [
+    {
+     "pair_id": "F4B31F10D1F3#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2362.wav",
+      "image": "AVQA_R1/train/images/sample_2362.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1648.wav",
+      "image": "AVQA_R1/train/images/sample_1648.jpg"
+     }
+    },
+    {
+     "pair_id": "F4B31F10D1F3#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_518.wav",
+      "image": "AVQA_R1/train/images/sample_518.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_404.wav",
+      "image": "AVQA_R1/train/images/sample_404.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "F633A08718BC8C9A072522B733488A6A15CE45411BDC48F8C1A8B2E3CA1F32AE",
+   "question": "is ambulance siren the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "ambulance siren",
+   "n_yes": 104,
+   "n_no": 169,
+   "pairs": [
+    {
+     "pair_id": "F633A08718BC#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1084.wav",
+      "image": "AVQA_R1/train/images/sample_1084.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1242.wav",
+      "image": "AVQA_R1/train/images/sample_1242.jpg"
+     }
+    },
+    {
+     "pair_id": "F633A08718BC#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1098.wav",
+      "image": "AVQA_R1/train/images/sample_1098.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1283.wav",
+      "image": "AVQA_R1/train/images/sample_1283.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "F6F00F4E688499EFA1D8A09692CF14009FB33F353142EC361C27A631089D0647",
+   "question": "is the sound of a waterfall the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "the sound of a waterfall",
+   "n_yes": 2,
+   "n_no": 16,
+   "pairs": [
+    {
+     "pair_id": "F6F00F4E6884#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_2132.wav",
+      "image": "AVQA_R1/train/images/sample_2132.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_555.wav",
+      "image": "AVQA_R1/valid/images/sample_555.jpg"
+     }
+    },
+    {
+     "pair_id": "F6F00F4E6884#1",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_194.wav",
+      "image": "AVQA_R1/valid/images/sample_194.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/valid/audios/sample_659.wav",
+      "image": "AVQA_R1/valid/images/sample_659.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  },
+  {
+   "question_sha256": "F7BCE9357581FD2F174D2FB27DED36043FFD8E60C80873CAE43D6DFFA388457E",
+   "question": "is sound of wind the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "sound of wind",
+   "n_yes": 197,
+   "n_no": 159,
+   "pairs": [
+    {
+     "pair_id": "F7BCE9357581#0",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1130.wav",
+      "image": "AVQA_R1/train/images/sample_1130.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_132.wav",
+      "image": "AVQA_R1/train/images/sample_132.jpg"
+     }
+    },
+    {
+     "pair_id": "F7BCE9357581#1",
+     "M_i": {
+      "audio": "AVQA_R1/train/audios/sample_1136.wav",
+      "image": "AVQA_R1/train/images/sample_1136.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1350.wav",
+      "image": "AVQA_R1/train/images/sample_1350.jpg"
+     }
+    }
+   ],
+   "split": "DEV_FACT"
+  },
+  {
+   "question_sha256": "FFC5C76D381159434DA766568FA27323C6034553F695B47B696E43460D3D54E6",
+   "question": "is dove the main sound source of the video?",
+   "modality": "Audio",
+   "category": "[\"Audio\", \"Sound Source\"]",
+   "label": "dove",
+   "n_yes": 3,
+   "n_no": 49,
+   "pairs": [
+    {
+     "pair_id": "FFC5C76D3811#0",
+     "M_i": {
+      "audio": "AVQA_R1/valid/audios/sample_949.wav",
+      "image": "AVQA_R1/valid/images/sample_949.jpg"
+     },
+     "M_j": {
+      "audio": "AVQA_R1/train/audios/sample_1828.wav",
+      "image": "AVQA_R1/train/images/sample_1828.jpg"
+     }
+    }
+   ],
+   "split": "CONF_FACT"
+  }
+ ]
+}

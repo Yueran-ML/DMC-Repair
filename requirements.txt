@@ -1,0 +1,5 @@
+# Install the environment of HumanOmniV2 first (transformers==4.52.0, torch==2.5.1, flash-attn; see its
+# requirements). The packages below are needed in addition.
+peft
+qwen-omni-utils
+numpy
