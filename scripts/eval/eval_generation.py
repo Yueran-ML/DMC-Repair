@@ -146,6 +146,7 @@ for i, (fam, pid, q, Mi, Mj) in enumerate(jobs):
               % (i + 1, len(jobs), (sum(vals) / len(vals)) if vals else -1,
                  len(vals), len(rows) * len(use_cells)), flush=True)
 
+os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 json.dump({"model": a.model, "split": a.split, "cells": list(use_cells), "rows": rows},
           open(a.out, "w", encoding="utf-8"), ensure_ascii=False)
 n_all = len(rows) * len(use_cells)

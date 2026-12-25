@@ -1,0 +1,10 @@
+Split the following video description into AUDITORY sentences (what can be HEARD: speech content, vocal tone, pitch, pace, music, instruments, sounds, loudness) and VISUAL sentences (what can only be SEEN: appearance, clothing, expressions, gestures, objects, scene, on-screen text).
+Rules:
+1. COPY sentences VERBATIM. Do not rewrite, paraphrase, merge, or add words.
+2. A sentence with both auditory and visual content goes into BOTH lists.
+3. A sentence with neither goes into "visual".
+4. If there is no auditory content at all, "audio" must be an empty list.
+Return ONLY JSON: {"audio": ["..."], "visual": ["..."]}
+
+Description:
+%s

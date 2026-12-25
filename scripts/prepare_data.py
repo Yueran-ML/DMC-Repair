@@ -20,6 +20,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--media-root", required=True, help="directory that contains OmniInstruct/ and AVQA_R1/")
 ap.add_argument("--out-dir", default=os.path.join(DATA, "local"))
 a = ap.parse_args()
+a.media_root = os.path.abspath(a.media_root)
 os.makedirs(a.out_dir, exist_ok=True)
 
 

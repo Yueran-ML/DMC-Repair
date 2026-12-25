@@ -134,5 +134,6 @@ for m, cs in per_mod_cell.items():
         labs = set(r["correct"] for r in rows if r["modality"] == m and r["cell"] == c)
         assert len(labs) >= 2, "%s %s: degenerate labels" % (m, c)
 assert len(rows) >= 3000, "cell pool is unexpectedly small"
+os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 json.dump(rows, open(a.out, "w", encoding="utf-8"), ensure_ascii=False)
 print("->", a.out)

@@ -224,6 +224,7 @@ out = {"protocol": "FACTORIAL_MODALITY_SWAP_V1", "readout": a.readout, "attn": a
            "SI": "E_image/(|E_audio|+|E_image|); it measures a shortcut only on Audio questions, since a large "
                  "E_image is the correct behavior on Visual questions"},
        "by_modality": SUM, "per_pair": ROWS}
+os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 with open(a.out, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 print("\n-> %s" % a.out)

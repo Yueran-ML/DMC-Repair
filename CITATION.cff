@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the ICLR 2027 paper when using this research software."
+title: "DMC-Repair"
+authors:
+  - family-names: Ma
+    given-names: Yueran
+  - family-names: Lin
+    given-names: Ronghao
+repository-code: "https://github.com/Yueran-ML/DMC-Repair"
+preferred-citation:
+  type: conference-paper
+  title: "Seeing What Should Be Heard: Diagnosing and Repairing Cross-Modal Shortcuts in Omni-Modal LLMs"
+  authors:
+    - family-names: Ma
+      given-names: Yueran
+    - family-names: Lin
+      given-names: Ronghao
+  conference:
+    name: "International Conference on Learning Representations"
+  year: 2027

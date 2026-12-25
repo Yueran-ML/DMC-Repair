@@ -45,6 +45,8 @@ def load_fac(tag):
     rows = []
     for f in sorted(glob.glob(os.path.join(a.data, f"{a.prefix}_{tag}_s*.json"))):
         rows += json.load(open(f, encoding="utf-8"))["per_pair"]
+    if not rows:
+        ap.error(f"No diagnostic rows for {tag!r} in {a.data} (prefix {a.prefix!r})")
     return rows
 
 
@@ -119,6 +121,12 @@ print(f"Audio families {len(fa)}  Visual families {len(fv)}  models: {list(S)}  
 print(f"Audio SI point estimates: SFT {np.mean([SIA['sft'][f] for f in fa]):.3f}  full {np.mean([SIA['full'][f] for f in fa]):.3f}"
       + (f"  RL {np.mean([SIA['rl'][f] for f in fa]):.3f}" if "rl" in SIA else "")
       + (f"  LoRA {np.mean([SIA['lora'][f] for f in fa if f in SIA['lora']]):.3f}" if "lora" in SIA else ""))
+
+if fa:
+    initial = np.mean([SIA["sft"][f] for f in fa])
+    repaired = np.mean([SIA["full"][f] for f in fa])
+    if initial:
+        print(f"Relative reduction in Audio SI: {100 * (initial - repaired) / initial:.1f}%")
 
 seq_ok = True
 def gate(name, ok, detail):
